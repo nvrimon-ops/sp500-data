@@ -1,0 +1,29 @@
+name: S&P 500 scan
+on:
+  schedule:
+    - cron: "17 12 * * 1-5"   # before the US open (14:30 UTC)
+    - cron: "47 19 * * 1-5"   # during the US session, to catch new target changes
+  workflow_dispatch:
+  push:
+    paths: ["scan.py", ".github/workflows/scan.yml"]
+permissions:
+  contents: write
+concurrency: scan
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "yfinance>=0.2.54" requests
+      - run: python scan.py
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "sp500-scan"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sp500.csv
+          git diff --cached --quiet || (git commit -m "data: S&P 500 scan $(date -u +%Y-%m-%dT%H:%MZ)" && git push)
