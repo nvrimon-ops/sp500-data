@@ -1,9 +1,14 @@
 name: S&P 500 scan
 on:
   schedule:
-    - cron: "17 12 * * 1-5"   # before the US open (14:30 UTC)
-    - cron: "47 19 * * 1-5"   # during the US session, to catch new target changes
+    - cron: "17 12 * * 1-5"         # full scan before the US open (analyst targets, ratings, averages)
+    - cron: "47 19 * * 1-5"         # full scan during the session, to catch target changes
+    - cron: "*/30 13-21 * * 1-5"    # prices only, every 30 minutes through the US session
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full or prices"
+        default: full
   push:
     paths: ["scan.py", ".github/workflows/scan.yml"]
 permissions:
@@ -13,6 +18,8 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      MODE: ${{ github.event.schedule == '*/30 13-21 * * 1-5' && 'prices' || inputs.mode || 'full' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,4 +33,4 @@ jobs:
           git config user.name "sp500-scan"
           git config user.email "actions@users.noreply.github.com"
           git add data/sp500.csv
-          git diff --cached --quiet || (git commit -m "data: S&P 500 scan $(date -u +%Y-%m-%dT%H:%MZ)" && git push)
+          git diff --cached --quiet || (git commit -m "data: ${MODE} $(date -u +%Y-%m-%dT%H:%MZ)" && git pull --rebase -q && git push)
