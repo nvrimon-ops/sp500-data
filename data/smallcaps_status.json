@@ -1,0 +1,8 @@
+{
+ "started": "2026-12-19T16:28:44+00:00",
+ "steps": {
+  "universe": {
+   "error": "ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60)"
+  }
+ }
+}
