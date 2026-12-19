@@ -2,7 +2,7 @@
 
 Writes data/smallcaps.csv: the 200 best short-term setups among US small caps, plus data/smallcaps_status.json.
 
-Universe: US-listed common stocks, market cap $50M-$3B, price $1-$50, average daily dollar volume of $2M+
+Universe: US-listed common stocks, market cap $30M-$5B, price $1-$50, average daily dollar volume of $2M+
 (enough to get in and out). Each stock gets indicators from 6 months of daily bars and a setup score (0-100):
   trend (30)      close above its 20- and 50-day averages, and the 20-day above the 50-day
   momentum (20)   5-day and 20-day gains (capped, so a spike doesn't dominate)
@@ -95,7 +95,8 @@ def universe_symdir():
             sym = clean_sym(row.get(col))
             name = row.get("Security Name") or ""
             if sym and row.get("ETF") != "Y" and row.get("Test Issue") != "Y" and not re.search(r"warrant|right|unit|preferred|depositary|notes", name, re.I):
-                out.append({"sym": sym, "name": name.split(" - ")[0][:60], "sector": "", "industry": "", "mcap_m": ""})
+                nm = re.sub(r"\s*(Class [A-Z] )?(Common Stock|Ordinary Shares|Common Shares|American Depositary Shares).*$", "", name.split(" - ")[0], flags=re.I)
+                out.append({"sym": sym, "name": nm.strip(" ,")[:60], "sector": "", "industry": "", "mcap_m": ""})
     return out
 
 
@@ -189,27 +190,32 @@ def score(x):
     return x
 
 
-def analyst_and_news(x):
+def enrich(x, with_news):
+    """Market cap, sector and industry, analyst ratings and target; the latest headline (last 3 weeks) for the top names."""
     try:
         t = yf.Ticker(x["sym"])
+        info = t.get_info() or {}
+        if info.get("marketCap"):
+            x["mcap_m"] = round(info["marketCap"] / 1e6)
+        x["sector"] = x["sector"] or info.get("sector") or ""
+        x["industry"] = x["industry"] or info.get("industry") or ""
+        x["tgt_mean"] = info.get("targetMeanPrice") or ""
         rec = t.get_recommendations()
         if rec is not None and len(rec):
             r0 = rec.iloc[0]
             x["buy"] = int(r0.get("strongBuy", 0)) + int(r0.get("buy", 0))
             x["hold"] = int(r0.get("hold", 0))
             x["sell"] = int(r0.get("sell", 0)) + int(r0.get("strongSell", 0))
-        info = t.get_info() or {}
-        x["tgt_mean"] = info.get("targetMeanPrice") or ""
-        news = t.get_news(count=3) or []
-        for n in news:
-            c = n.get("content", n)
-            title = c.get("title") or ""
-            when = (c.get("pubDate") or c.get("displayTime") or "")[:10]
-            if title:
-                x["news"] = (when + " " + title)[:160].replace("\n", " ")
-                break
+        if with_news:
+            cutoff = (dt.date.today() - dt.timedelta(days=21)).isoformat()
+            for n in t.get_news(count=5) or []:
+                c = n.get("content", n)
+                title, when = c.get("title") or "", (c.get("pubDate") or c.get("displayTime") or "")[:10]
+                if title and when >= cutoff:
+                    x["news"] = (when + " " + title)[:160].replace("\n", " ")
+                    break
     except Exception as e:
-        print(x["sym"], "analyst/news failed:", type(e).__name__, str(e)[:80], file=sys.stderr)
+        print(x["sym"], "enrich failed:", type(e).__name__, str(e)[:80], file=sys.stderr)
     return x
 
 
@@ -253,17 +259,15 @@ def main():
     step("history", liquid=len(rows), seconds=round(time.time() - t0), source=status.get("universe_source"))
 
     rows = sorted((score(x) for x in rows), key=lambda x: -x["score"])
-    top = rows[:80]
-    for x in top:
-        analyst_and_news(x)
-        time.sleep(0.4)
-    top = sorted((score(x) for x in top), key=lambda x: -x["score"])  # re-score with analyst data
-    keep = top + [x for x in rows[80:] if x["insider"]][:20] + rows[80:180]
-    seen, final = set(), []
-    for x in keep:
-        if x["sym"] not in seen:
-            seen.add(x["sym"]); final.append(x)
-    final = sorted(final, key=lambda x: -x["score"])[:200]
+    cand = rows[:240]
+    cand += [x for x in rows[240:] if x["insider"]][:30]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        cand = list(ex.map(lambda ix: enrich(ix[1], ix[0] < 110), enumerate(cand)))
+    known = [x for x in cand if x["mcap_m"] != ""]
+    step("enrich", candidates=len(cand), with_mcap=len(known), seconds=round(time.time() - t0))
+    small = [x for x in cand if x["mcap_m"] == "" or 30 <= x["mcap_m"] <= 5000]  # $30M-$5B; unknown caps stay
+    final = sorted((score(x) for x in small), key=lambda x: -x["score"])[:200]
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore")
