@@ -1,5 +1,5 @@
 {
- "started": "2026-12-19T16:31:30+00:00",
+ "started": "2026-12-19T16:39:32+00:00",
  "steps": {
   "universe": {
    "count": 5480
@@ -9,12 +9,17 @@
   },
   "history": {
    "liquid": 2048,
-   "seconds": 305,
+   "seconds": 239,
    "source": "symdir"
   },
+  "enrich": {
+   "candidates": 270,
+   "with_mcap": 270,
+   "seconds": 260
+  },
   "done": {
-   "rows": 187,
-   "seconds": 379,
+   "rows": 200,
+   "seconds": 260,
    "top": [
     "AVEX",
     "ATEN",
