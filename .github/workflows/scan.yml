@@ -1,9 +1,11 @@
 name: S&P 500 scan
 on:
   schedule:
-    - cron: "17 12 * * 1-5"         # full scan before the US open (analyst targets, ratings, averages)
-    - cron: "47 19 * * 1-5"         # full scan during the session, to catch target changes
-    - cron: "*/30 13-21 * * 1-5"    # prices only, every 30 minutes through the US session
+    # Full scans (analyst targets, ratings, averages). GitHub often starts scheduled runs late,
+    # so there are several a day: at least one lands before the US open even on a slow day.
+    - cron: "17 9,11,13,17,21 * * 1-5"
+    # Prices only, every 30 minutes through the US session (a fallback: the sheet's Google Finance prices are the main source)
+    - cron: "*/30 13-21 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
