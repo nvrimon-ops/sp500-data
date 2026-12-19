@@ -41,24 +41,75 @@ def money(s):
         return float("nan")
 
 
-def universe():
+def clean_sym(sym):
+    sym = (sym or "").strip().upper()
+    if not re.fullmatch(r"[A-Z]{1,5}", sym) or (len(sym) == 5 and sym[-1] in "WRUZ"):
+        return None  # skips preferreds, warrants, rights and units
+    return sym
+
+
+def universe_nasdaq():
+    h = {**UA, "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
     r = requests.get("https://api.nasdaq.com/api/screener/stocks", params={"tableonly": "true", "limit": "10000", "download": "true"},
-                     headers=UA, timeout=60)
+                     headers=h, timeout=25)
     r.raise_for_status()
-    rows = r.json()["data"]["rows"]
     out = []
-    for x in rows:
-        sym = (x.get("symbol") or "").strip().upper()
-        if not re.fullmatch(r"[A-Z]{1,5}", sym):
-            continue  # skips preferreds, warrants and units with / ^ or dots
-        if len(sym) == 5 and sym[-1] in "WRUZ":
-            continue  # warrants, rights, units
+    for x in r.json()["data"]["rows"]:
+        sym = clean_sym(x.get("symbol"))
         price, mcap, vol = money(x.get("lastsale")), money(x.get("marketCap")), money(x.get("volume"))
-        if not (1 <= price <= 50 and 50e6 <= mcap <= 3e9 and vol >= 50_000):
-            continue
-        out.append({"sym": sym, "name": x.get("name", "").replace(" Common Stock", "").replace(" Class A", "")[:60],
-                    "sector": x.get("sector") or "", "industry": x.get("industry") or "", "mcap_m": round(mcap / 1e6)})
+        if sym and 1 <= price <= 50 and 50e6 <= mcap <= 3e9 and vol >= 50_000:
+            out.append({"sym": sym, "name": x.get("name", "").replace(" Common Stock", "")[:60], "sector": x.get("sector") or "",
+                        "industry": x.get("industry") or "", "mcap_m": round(mcap / 1e6)})
     return out
+
+
+ISHARES = {"IWM": "239710/ishares-russell-2000-etf/1467271812596.ajax?fileType=csv&fileName=IWM_holdings&dataType=fund",
+           "IWC": "239716/ishares-microcap-etf/1467271812596.ajax?fileType=csv&fileName=IWC_holdings&dataType=fund"}
+
+
+def universe_ishares():
+    """Russell 2000 + Russell Microcap members from iShares' public holdings files (small caps by construction)."""
+    out, seen = [], set()
+    for fund, path in ISHARES.items():
+        r = requests.get("https://www.ishares.com/us/products/" + path, headers={"User-Agent": UA["User-Agent"]}, timeout=40)
+        r.raise_for_status()
+        lines = r.text.splitlines()
+        start = next(i for i, l in enumerate(lines) if l.startswith("Ticker"))
+        for row in csv.DictReader(io.StringIO("\n".join(lines[start:]))):
+            if (row.get("Asset Class") or "") != "Equity":
+                continue
+            sym = clean_sym(row.get("Ticker"))
+            if sym and sym not in seen:
+                seen.add(sym)
+                out.append({"sym": sym, "name": (row.get("Name") or "").title()[:60], "sector": row.get("Sector") or "", "industry": "", "mcap_m": ""})
+    return out
+
+
+def universe_symdir():
+    """Every Nasdaq / NYSE / NYSE American common stock from the Nasdaq Trader symbol directory (no market cap)."""
+    out = []
+    for f, col in (("nasdaqlisted.txt", "Symbol"), ("otherlisted.txt", "ACT Symbol")):
+        r = requests.get("https://www.nasdaqtrader.com/dynamic/SymDir/" + f, headers={"User-Agent": UA["User-Agent"]}, timeout=40)
+        r.raise_for_status()
+        for row in csv.DictReader(io.StringIO(r.text), delimiter="|"):
+            sym = clean_sym(row.get(col))
+            name = row.get("Security Name") or ""
+            if sym and row.get("ETF") != "Y" and row.get("Test Issue") != "Y" and not re.search(r"warrant|right|unit|preferred|depositary|notes", name, re.I):
+                out.append({"sym": sym, "name": name.split(" - ")[0][:60], "sector": "", "industry": "", "mcap_m": ""})
+    return out
+
+
+def universe():
+    for name, fn in (("nasdaq", universe_nasdaq), ("ishares", universe_ishares), ("symdir", universe_symdir)):
+        try:
+            u = fn()
+            if len(u) > 300:
+                status["universe_source"] = name
+                return u
+            status.setdefault("universe_errors", {})[name] = f"only {len(u)} stocks"
+        except Exception as e:
+            status.setdefault("universe_errors", {})[name] = f"{type(e).__name__}: {str(e)[:150]}"
+    raise RuntimeError("no universe source worked")
 
 
 def insiders():
@@ -193,13 +244,13 @@ def main():
                 ind = indicators(df[s] if len(batch) > 1 else df)
             except Exception:
                 ind = None
-            if not ind or ind["dvol_m"] < 2:
+            if not ind or not (2 <= ind["dvol_m"] <= 300) or not (1 <= ind["price"] <= 50):
                 continue
             x = {**by[s], **ind, "buy": "", "hold": "", "sell": "", "tgt_mean": "", "news": "", "insider": "", "ins_date": "", "ins_value_k": ""}
             if s in ins:
                 x["insider"], x["ins_date"], x["ins_value_k"] = ins[s]
             rows.append(x)
-    step("history", liquid=len(rows), seconds=round(time.time() - t0))
+    step("history", liquid=len(rows), seconds=round(time.time() - t0), source=status.get("universe_source"))
 
     rows = sorted((score(x) for x in rows), key=lambda x: -x["score"])
     top = rows[:80]
