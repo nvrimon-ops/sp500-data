@@ -1,8 +1,37 @@
 {
- "started": "2026-12-19T16:28:44+00:00",
+ "started": "2026-12-19T16:31:30+00:00",
  "steps": {
   "universe": {
-   "error": "ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60)"
+   "count": 5480
+  },
+  "insiders": {
+   "count": 445
+  },
+  "history": {
+   "liquid": 2048,
+   "seconds": 305,
+   "source": "symdir"
+  },
+  "done": {
+   "rows": 187,
+   "seconds": 379,
+   "top": [
+    "AVEX",
+    "ATEN",
+    "NANO",
+    "MOBI",
+    "EXTR",
+    "IA",
+    "AGLT",
+    "RPD",
+    "TKNO",
+    "ARLO"
+   ]
   }
- }
+ },
+ "universe_errors": {
+  "nasdaq": "ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)",
+  "ishares": "StopIteration: "
+ },
+ "universe_source": "symdir"
 }
