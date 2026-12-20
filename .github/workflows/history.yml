@@ -1,0 +1,67 @@
+name: Price history
+# Daily OHLCV since Oct 2024 for every S&P 500 stock + SPY + VIX (Yahoo Finance), for the weekly reports.
+# Written to the separate "history" branch as one commit, so the repo never grows.
+on:
+  schedule:
+    - cron: "40 5,11 * * 0,6"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/history.yml"]
+permissions:
+  contents: write
+concurrency: history
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet "yfinance>=0.2.54" requests
+      - shell: python
+        run: |
+          import io, json, os, sys, time, datetime as dt, requests, pandas as pd, yfinance as yf
+          sp = pd.read_csv(io.StringIO(requests.get("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv", timeout=30).text))
+          syms = set(sp["Symbol"].str.replace(".", "-", regex=False)) | {"SPY", "^VIX"}
+          try:  # keep stocks that left the index, so an open position never loses its data
+              syms |= set(pd.read_csv("https://raw.githubusercontent.com/nvrimon-ops/sp500-data/history/history.csv.gz", usecols=["sym"]).sym)
+          except Exception as e: print("no previous file:", e)
+          got = {}
+          for size in (100, 25, 5):
+              todo = sorted(syms - set(got))
+              for i in range(0, len(todo), size):
+                  part = todo[i:i + size]
+                  try: df = yf.download(part, start="2024-10-01", interval="1d", group_by="ticker", auto_adjust=True, progress=False)
+                  except Exception as e: print(e); continue
+                  for s in part:
+                      try: x = df[s][["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"])
+                      except KeyError: continue
+                      x.columns = list("ohlcv")
+                      if len(x): got[s] = x.round(4)
+                  time.sleep(2)
+          if len(got) < 450 or "SPY" not in got: sys.exit(f"only {len(got)} symbols")
+          rows = []
+          for s, x in got.items():
+              x = x.assign(sym=s); x.index.name = "date"; rows.append(x.reset_index())
+          os.makedirs("/tmp/out", exist_ok=True)
+          pd.concat(rows).to_csv("/tmp/out/history.csv.gz", index=False, date_format="%Y-%m-%d")
+          mom = {s: x.c.iloc[-22] / x.c.iloc[-253] for s, x in got.items() if len(x) > 252 and s[0] != "^"}
+          extra = {}
+          for s in sorted(mom, key=mom.get, reverse=True)[:40]:
+              e = extra[s] = {}; t = yf.Ticker(s)
+              try: e["earnings"] = [str(d) for d in (t.calendar or {}).get("Earnings Date", [])]
+              except Exception: pass
+              try: e["about"] = (t.get_info().get("longBusinessSummary") or "")[:300]
+              except Exception: pass
+              try:
+                  n = [i.get("content") or i for i in t.news or []]
+                  e["news"] = [{"date": str(i.get("pubDate", ""))[:10], "title": i.get("title"), "url": (i.get("canonicalUrl") or {}).get("url")} for i in n]
+              except Exception: pass
+              time.sleep(0.5)
+          json.dump({"built": dt.datetime.now(dt.timezone.utc).isoformat()[:19] + "Z", "symbols": len(got), "missing": sorted(syms - set(got)), "extra": extra}, open("/tmp/out/extra.json", "w"), ensure_ascii=False)
+          print(len(got), "symbols; missing", syms - set(got))
+      - run: |
+          git checkout -q --orphan history && git rm -rfq . && cp /tmp/out/* .
+          git config user.name "sp500-scan" && git config user.email "actions@users.noreply.github.com"
+          git add history.csv.gz extra.json && git commit -qm "history $(date -u +%F)" && git push -f origin history
