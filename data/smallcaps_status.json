@@ -1,36 +1,36 @@
 {
- "started": "2026-12-21T21:22:19+00:00",
+ "started": "2026-12-22T02:42:35+00:00",
  "steps": {
   "universe": {
-   "count": 5477
+   "count": 5476
   },
   "insiders": {
-   "count": 416
+   "count": 423
   },
   "history": {
-   "liquid": 2038,
-   "seconds": 177,
+   "liquid": 2037,
+   "seconds": 261,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
-   "with_mcap": 0,
-   "seconds": 203
+   "with_mcap": 268,
+   "seconds": 282
   },
   "done": {
    "rows": 200,
-   "seconds": 203,
+   "seconds": 282,
    "top": [
     "LYNX",
     "HAWK",
     "ANGX",
-    "EVC",
+    "TRTX",
     "AVEX",
+    "EVC",
+    "OIG",
+    "BNED",
     "BORR",
-    "RELY",
-    "AVRX",
-    "ERII",
-    "ADTN"
+    "ITG"
    ]
   }
  },
