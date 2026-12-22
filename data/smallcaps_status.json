@@ -1,5 +1,5 @@
 {
- "started": "2026-12-22T16:51:58+00:00",
+ "started": "2026-12-22T19:44:30+00:00",
  "steps": {
   "universe": {
    "count": 5476
@@ -8,29 +8,29 @@
    "count": 426
   },
   "history": {
-   "liquid": 2031,
-   "seconds": 178,
+   "liquid": 2042,
+   "seconds": 317,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
-   "with_mcap": 0,
-   "seconds": 205
+   "with_mcap": 270,
+   "seconds": 345
   },
   "done": {
    "rows": 200,
-   "seconds": 205,
+   "seconds": 345,
    "top": [
-    "AVEX",
-    "WYY",
-    "UTI",
     "RFIL",
+    "AVEX",
+    "UTI",
     "ANGX",
+    "WYY",
+    "AGLT",
+    "APC",
+    "IA",
     "ADTN",
-    "RELY",
-    "ATEN",
-    "BORR",
-    "AGLT"
+    "LINC"
    ]
   }
  },
