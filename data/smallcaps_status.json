@@ -1,5 +1,5 @@
 {
- "started": "2026-12-23T16:41:21+00:00",
+ "started": "2026-12-23T19:24:19+00:00",
  "steps": {
   "universe": {
    "count": 5475
@@ -8,29 +8,29 @@
    "count": 412
   },
   "history": {
-   "liquid": 2036,
-   "seconds": 325,
+   "liquid": 2041,
+   "seconds": 368,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
-   "with_mcap": 268,
-   "seconds": 355
+   "with_mcap": 269,
+   "seconds": 406
   },
   "done": {
    "rows": 200,
-   "seconds": 355,
+   "seconds": 406,
    "top": [
     "ANGX",
-    "APC",
-    "LFMD",
-    "LINC",
-    "AVEX",
+    "UUUU",
     "NUAI",
-    "ATEN",
-    "UTI",
-    "WBI",
-    "LOMA"
+    "LFMD",
+    "AVEX",
+    "APC",
+    "DMRA",
+    "LINC",
+    "VOGX",
+    "ATEN"
    ]
   }
  },
