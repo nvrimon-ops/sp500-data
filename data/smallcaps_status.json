@@ -1,36 +1,36 @@
 {
- "started": "2026-12-23T00:02:12+00:00",
+ "started": "2026-12-23T16:41:21+00:00",
  "steps": {
   "universe": {
-   "count": 5476
+   "count": 5475
   },
   "insiders": {
-   "count": 432
+   "count": 412
   },
   "history": {
-   "liquid": 2050,
-   "seconds": 256,
+   "liquid": 2036,
+   "seconds": 325,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
-   "with_mcap": 269,
-   "seconds": 275
+   "with_mcap": 268,
+   "seconds": 355
   },
   "done": {
    "rows": 200,
-   "seconds": 275,
+   "seconds": 355,
    "top": [
-    "AVEX",
-    "RFIL",
     "ANGX",
-    "KODK",
+    "APC",
+    "LFMD",
+    "LINC",
+    "AVEX",
+    "NUAI",
+    "ATEN",
     "UTI",
-    "AGLT",
-    "IA",
-    "CARS",
-    "EVLV",
-    "WYY"
+    "WBI",
+    "LOMA"
    ]
   }
  },
