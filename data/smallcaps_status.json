@@ -1,36 +1,36 @@
 {
- "started": "2026-12-23T19:24:19+00:00",
+ "started": "2026-12-23T21:58:06+00:00",
  "steps": {
   "universe": {
    "count": 5475
   },
   "insiders": {
-   "count": 412
+   "count": 416
   },
   "history": {
-   "liquid": 2041,
-   "seconds": 368,
+   "liquid": 2044,
+   "seconds": 309,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
    "with_mcap": 269,
-   "seconds": 406
+   "seconds": 338
   },
   "done": {
    "rows": 200,
-   "seconds": 406,
+   "seconds": 338,
    "top": [
+    "IA",
     "ANGX",
-    "UUUU",
     "NUAI",
-    "LFMD",
-    "AVEX",
-    "APC",
+    "SMC",
     "DMRA",
-    "LINC",
-    "VOGX",
-    "ATEN"
+    "OOMA",
+    "SA",
+    "ATEN",
+    "AVRX",
+    "APC"
    ]
   }
  },
