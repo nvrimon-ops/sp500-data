@@ -1,36 +1,36 @@
 {
- "started": "2026-12-24T19:18:55+00:00",
+ "started": "2026-12-24T22:01:01+00:00",
  "steps": {
   "universe": {
    "count": 5472
   },
   "insiders": {
-   "count": 390
+   "error": "ConnectionError: HTTPConnectionPool(host='openinsider.com', port=80): Max retries exceeded with url: /screener?s=&o=&pl=&ph=&ll=&lh=&fd=30&fdr=&td=0&tdr=&fdlyl=&fdlyh=&daysago=&xp=1&vl=25&vh=&ocl=&och=&sic1=-1&sicl=10"
   },
   "history": {
    "liquid": 2034,
-   "seconds": 179,
+   "seconds": 302,
    "source": "symdir"
   },
   "enrich": {
-   "candidates": 270,
-   "with_mcap": 0,
-   "seconds": 205
+   "candidates": 240,
+   "with_mcap": 240,
+   "seconds": 319
   },
   "done": {
-   "rows": 200,
-   "seconds": 205,
+   "rows": 182,
+   "seconds": 319,
    "top": [
     "AGLT",
-    "EHGO",
-    "VOGX",
-    "BKD",
     "CARS",
-    "APC",
-    "DMRA",
+    "LIFE",
     "RPD",
-    "CLF",
-    "CLW"
+    "BBNX",
+    "ATEN",
+    "ITG",
+    "SNDA",
+    "WBI",
+    "AREC"
    ]
   }
  },
