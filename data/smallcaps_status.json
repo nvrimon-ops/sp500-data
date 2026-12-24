@@ -1,5 +1,5 @@
 {
- "started": "2026-12-24T16:33:48+00:00",
+ "started": "2026-12-24T19:18:55+00:00",
  "steps": {
   "universe": {
    "count": 5472
@@ -8,29 +8,29 @@
    "count": 390
   },
   "history": {
-   "liquid": 2025,
-   "seconds": 247,
+   "liquid": 2034,
+   "seconds": 179,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
-   "with_mcap": 270,
-   "seconds": 268
+   "with_mcap": 0,
+   "seconds": 205
   },
   "done": {
    "rows": 200,
-   "seconds": 268,
+   "seconds": 205,
    "top": [
-    "ANGX",
     "AGLT",
+    "EHGO",
+    "VOGX",
     "BKD",
-    "DMRA",
-    "LINC",
-    "UTI",
-    "SBLK",
     "CARS",
-    "AVEX",
-    "APC"
+    "APC",
+    "DMRA",
+    "RPD",
+    "CLF",
+    "CLW"
    ]
   }
  },
