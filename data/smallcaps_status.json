@@ -1,36 +1,36 @@
 {
- "started": "2026-12-28T20:05:07+00:00",
+ "started": "2026-12-28T23:06:15+00:00",
  "steps": {
   "universe": {
    "count": 5473
   },
   "insiders": {
-   "count": 355
+   "count": 358
   },
   "history": {
-   "liquid": 2044,
-   "seconds": 269,
+   "liquid": 2046,
+   "seconds": 232,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
    "with_mcap": 270,
-   "seconds": 291
+   "seconds": 253
   },
   "done": {
    "rows": 200,
-   "seconds": 291,
+   "seconds": 253,
    "top": [
-    "ANGX",
-    "AREC",
-    "NLST",
-    "RNW",
-    "APC",
     "TMC",
-    "EGG",
-    "DMRA",
+    "AREC",
+    "ANGX",
+    "NLST",
     "CARS",
-    "BKD"
+    "APC",
+    "GMRS",
+    "UTI",
+    "CEPF",
+    "RNW"
    ]
   }
  },
