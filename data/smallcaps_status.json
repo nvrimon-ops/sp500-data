@@ -1,36 +1,36 @@
 {
- "started": "2026-12-29T03:44:22+00:00",
+ "started": "2026-12-29T17:20:26+00:00",
  "steps": {
   "universe": {
-   "count": 5470
+   "count": 5471
   },
   "insiders": {
-   "count": 360
+   "count": 362
   },
   "history": {
-   "liquid": 2052,
-   "seconds": 318,
+   "liquid": 2043,
+   "seconds": 420,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
    "with_mcap": 270,
-   "seconds": 347
+   "seconds": 458
   },
   "done": {
    "rows": 200,
-   "seconds": 347,
+   "seconds": 458,
    "top": [
-    "TMC",
-    "AREC",
-    "ANGX",
-    "NLST",
-    "CARS",
+    "NFE",
     "UTI",
     "APC",
-    "GMRS",
-    "CEPF",
-    "RNW"
+    "CRML",
+    "LINC",
+    "GRML",
+    "GLNG",
+    "BKD",
+    "BDAI",
+    "NAT"
    ]
   }
  },
