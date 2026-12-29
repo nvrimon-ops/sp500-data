@@ -1,5 +1,5 @@
 {
- "started": "2026-12-29T17:20:26+00:00",
+ "started": "2026-12-29T20:33:01+00:00",
  "steps": {
   "universe": {
    "count": 5471
@@ -8,29 +8,29 @@
    "count": 362
   },
   "history": {
-   "liquid": 2043,
-   "seconds": 420,
+   "liquid": 2049,
+   "seconds": 241,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
    "with_mcap": 270,
-   "seconds": 458
+   "seconds": 262
   },
   "done": {
    "rows": 200,
-   "seconds": 458,
+   "seconds": 262,
    "top": [
-    "NFE",
     "UTI",
+    "NAT",
+    "NCT",
+    "NFE",
     "APC",
-    "CRML",
-    "LINC",
     "GRML",
+    "LINC",
+    "CRML",
     "GLNG",
-    "BKD",
-    "BDAI",
-    "NAT"
+    "BKD"
    ]
   }
  },
