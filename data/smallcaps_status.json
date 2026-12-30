@@ -1,13 +1,42 @@
 {
- "started": "2026-12-30T01:44:17+00:00",
+ "started": "2026-12-30T01:54:15+00:00",
  "steps": {
   "universe": {
-   "error": "RuntimeError: no universe source worked"
+   "count": 5470
+  },
+  "insiders": {
+   "count": 363
+  },
+  "history": {
+   "liquid": 2049,
+   "seconds": 240,
+   "source": "symdir"
+  },
+  "enrich": {
+   "candidates": 270,
+   "with_mcap": 269,
+   "seconds": 259
+  },
+  "done": {
+   "rows": 200,
+   "seconds": 259,
+   "top": [
+    "TMC",
+    "AREC",
+    "ANGX",
+    "NLST",
+    "CARS",
+    "UTI",
+    "APC",
+    "GMRS",
+    "CEPF",
+    "RNW"
+   ]
   }
  },
  "universe_errors": {
   "nasdaq": "ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)",
-  "ishares": "StopIteration: ",
-  "symdir": "only 0 stocks"
- }
+  "ishares": "StopIteration: "
+ },
+ "universe_source": "symdir"
 }
