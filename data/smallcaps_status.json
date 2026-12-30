@@ -1,42 +1,13 @@
 {
- "started": "2026-12-29T20:33:01+00:00",
+ "started": "2026-12-30T01:44:17+00:00",
  "steps": {
   "universe": {
-   "count": 5471
-  },
-  "insiders": {
-   "count": 362
-  },
-  "history": {
-   "liquid": 2049,
-   "seconds": 241,
-   "source": "symdir"
-  },
-  "enrich": {
-   "candidates": 270,
-   "with_mcap": 270,
-   "seconds": 262
-  },
-  "done": {
-   "rows": 200,
-   "seconds": 262,
-   "top": [
-    "UTI",
-    "NAT",
-    "NCT",
-    "NFE",
-    "APC",
-    "GRML",
-    "LINC",
-    "CRML",
-    "GLNG",
-    "BKD"
-   ]
+   "error": "RuntimeError: no universe source worked"
   }
  },
  "universe_errors": {
   "nasdaq": "ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)",
-  "ishares": "StopIteration: "
- },
- "universe_source": "symdir"
+  "ishares": "StopIteration: ",
+  "symdir": "only 0 stocks"
+ }
 }
