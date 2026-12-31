@@ -1,25 +1,25 @@
 {
- "started": "2026-12-30T22:48:11+00:00",
+ "started": "2026-12-31T00:54:18+00:00",
  "steps": {
   "universe": {
    "count": 5470
   },
   "insiders": {
-   "count": 350
+   "count": 351
   },
   "history": {
-   "liquid": 2063,
-   "seconds": 244,
+   "liquid": 2064,
+   "seconds": 230,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
    "with_mcap": 269,
-   "seconds": 264
+   "seconds": 249
   },
   "done": {
    "rows": 200,
-   "seconds": 264,
+   "seconds": 249,
    "top": [
     "ALLT",
     "AVPT",
