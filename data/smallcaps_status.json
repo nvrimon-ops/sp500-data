@@ -1,36 +1,36 @@
 {
- "started": "2026-12-31T20:19:11+00:00",
+ "started": "2026-12-31T22:43:48+00:00",
  "steps": {
   "universe": {
    "count": 5470
   },
   "insiders": {
-   "count": 338
+   "count": 341
   },
   "history": {
-   "liquid": 2058,
-   "seconds": 310,
+   "liquid": 2064,
+   "seconds": 384,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
    "with_mcap": 270,
-   "seconds": 341
+   "seconds": 420
   },
   "done": {
    "rows": 200,
-   "seconds": 341,
+   "seconds": 420,
    "top": [
     "TGB",
-    "QMCO",
-    "PLAY",
-    "UTI",
     "CCC",
+    "PLAY",
+    "QMCO",
     "CMRC",
-    "GLNG",
+    "UTI",
+    "AVPT",
+    "FNKO",
     "NAT",
-    "ARQQ",
-    "IE"
+    "GLNG"
    ]
   }
  },
