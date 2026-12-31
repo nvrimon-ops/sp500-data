@@ -1,35 +1,35 @@
 {
- "started": "2026-12-31T00:54:18+00:00",
+ "started": "2026-12-31T17:16:17+00:00",
  "steps": {
   "universe": {
    "count": 5470
   },
   "insiders": {
-   "count": 351
+   "count": 336
   },
   "history": {
-   "liquid": 2064,
-   "seconds": 230,
+   "liquid": 2056,
+   "seconds": 249,
    "source": "symdir"
   },
   "enrich": {
    "candidates": 270,
-   "with_mcap": 269,
-   "seconds": 249
+   "with_mcap": 270,
+   "seconds": 270
   },
   "done": {
    "rows": 200,
-   "seconds": 249,
+   "seconds": 270,
    "top": [
-    "ALLT",
-    "AVPT",
-    "EE",
-    "QMCO",
-    "TRMD",
-    "ELOG",
-    "LADR",
+    "TGB",
+    "PLAY",
+    "WNW",
     "UTI",
-    "OSPN",
+    "CMRC",
+    "QMCO",
+    "NAT",
+    "GLNG",
+    "ARQQ",
     "APC"
    ]
   }
