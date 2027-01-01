@@ -1,42 +1,13 @@
 {
- "started": "2027-01-01T01:29:35+00:00",
+ "started": "2027-01-01T17:30:01+00:00",
  "steps": {
   "universe": {
-   "count": 5470
-  },
-  "insiders": {
-   "count": 341
-  },
-  "history": {
-   "liquid": 2069,
-   "seconds": 308,
-   "source": "symdir"
-  },
-  "enrich": {
-   "candidates": 270,
-   "with_mcap": 270,
-   "seconds": 332
-  },
-  "done": {
-   "rows": 200,
-   "seconds": 332,
-   "top": [
-    "ALLT",
-    "AVPT",
-    "EE",
-    "QMCO",
-    "ELOG",
-    "LADR",
-    "UTI",
-    "OSPN",
-    "APC",
-    "PANL"
-   ]
+   "error": "RuntimeError: no universe source worked"
   }
  },
  "universe_errors": {
   "nasdaq": "ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)",
-  "ishares": "StopIteration: "
- },
- "universe_source": "symdir"
+  "ishares": "StopIteration: ",
+  "symdir": "only 0 stocks"
+ }
 }
