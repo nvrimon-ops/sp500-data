@@ -1,13 +1,42 @@
 {
- "started": "2027-01-02T01:45:39+00:00",
+ "started": "2027-01-02T02:00:14+00:00",
  "steps": {
   "universe": {
-   "error": "RuntimeError: no universe source worked"
+   "count": 5470
+  },
+  "insiders": {
+   "error": "ReadTimeout: HTTPConnectionPool(host='openinsider.com', port=80): Read timed out. (read timeout=60)"
+  },
+  "history": {
+   "liquid": 2065,
+   "seconds": 250,
+   "source": "symdir"
+  },
+  "enrich": {
+   "candidates": 240,
+   "with_mcap": 240,
+   "seconds": 263
+  },
+  "done": {
+   "rows": 193,
+   "seconds": 263,
+   "top": [
+    "TGB",
+    "CCC",
+    "PLAY",
+    "QMCO",
+    "CMRC",
+    "AVPT",
+    "FNKO",
+    "PRTH",
+    "OSPN",
+    "ALLT"
+   ]
   }
  },
  "universe_errors": {
   "nasdaq": "ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)",
-  "ishares": "StopIteration: ",
-  "symdir": "only 0 stocks"
- }
+  "ishares": "StopIteration: "
+ },
+ "universe_source": "symdir"
 }
